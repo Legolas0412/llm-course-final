@@ -1,0 +1,35 @@
+{
+  "case_id": "engineering-drawing-case-01",
+  "status": "completed_with_user_confirmed_2d_answer",
+  "input": "inputs/engineering-drawing-case-01/source.jpg",
+  "projection_rule": "first-angle",
+  "assumptions": [
+    "The object is interpreted as two orthogonal hollow cylinders.",
+    "All dimensions are proportional demonstration values because the image has no dimensions.",
+    "A 0.4 mm total axial clearance is a CAD-kernel tolerance, not a source dimension."
+  ],
+  "states": [
+    {"stage": "ingest", "result": "pass"},
+    {"stage": "hypothesis_h1_stepped_hole", "result": "rejected", "evidence": "top projection produced curved openings instead of concentric circles"},
+    {"stage": "rollback_to_structure_inference", "result": "pass"},
+    {"stage": "hypothesis_h2_crossed_hollow_cylinders", "result": "pass"},
+    {"stage": "tangent_boolean_projection", "result": "recovered", "action": "added 0.4 mm modeling clearance"},
+    {"stage": "parameter_validation", "result": "pass"},
+    {"stage": "planted_fault_test", "result": "pass", "evidence": "invalid diameter order rejected"},
+    {"stage": "bounding_box_validation", "result": "pass", "evidence": "100.00 x 60.00 x 60.40 mm"},
+    {"stage": "orthographic_projection_review", "result": "pass_with_limitations"},
+    {"stage": "user_reference_answer_review", "result": "corrected", "evidence": "previous 2D artifact contained extra or misclassified hidden lines; user-confirmed reference requires exactly four intersection curves and a 45-degree transfer construction"},
+    {"stage": "2d_line_type_validation", "result": "pass", "evidence": "top to bottom: downward thick solid, downward thin hidden, upward thin hidden, upward thick solid; no extra hidden lines"},
+    {"stage": "interactive_repeat_point_validation", "result": "pass", "evidence": "autoplay removed; browser-tested direct dragging of A on the plan-view circle changed the angle from 45 to 85 degrees while the 45-degree turn, A-double-prime, A-prime and projection lines updated synchronously"},
+    {"stage": "final_delivery_contract", "result": "pass", "evidence": "delivery order fixed as answer first, draggable 3D model second, and direct-drag point construction only when pedagogically necessary"},
+    {"stage": "interactive_3d_user_acceptance", "result": "pass", "evidence": "drag/zoom and front/top/side view buttons accepted; model left unchanged"},
+    {"stage": "legacy_pdf_render_review", "result": "pass_layout_only", "evidence": "existing PDF layout was checked, but it was not regenerated against the user-confirmed 2D answer"},
+    {"stage": "export", "result": "pass", "formats": ["PDF", "STEP", "GLB", "STL", "PNG", "SVG"]}
+  ],
+  "limitations": [
+    "No dimensions were supplied.",
+    "The reconstruction is not proven unique.",
+    "The existing CAD PDF is not authoritative for the corrected 2D answer because both cad and the uv installer are unavailable in the current environment."
+  ]
+}
+

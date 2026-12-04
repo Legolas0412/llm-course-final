@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="工程制图案例 01 的可交互三维模型与标准视图按钮" />
+    <title>工程制图案例 01 - 交互式 3D 模型</title>
+    <link rel="stylesheet" href="./styles.css" />
+    <script type="module" src="./vendor/model-viewer.min.js"></script>
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="app-header">
+        <div>
+          <p class="eyebrow">工程制图案例 01</p>
+          <h1>正交空心圆筒 · 交互式三维模型</h1>
+          <p class="description">拖动模型自由旋转，滚轮缩放；也可以用标准视图按钮快速对齐。</p>
+        </div>
+        <div class="status" aria-live="polite">
+          <span class="status-dot" aria-hidden="true"></span>
+          <span id="view-status">轴测视图</span>
+        </div>
+        <a class="mode-link" href="./construction.html">二维作图演示</a>
+      </header>
+
+      <section class="viewer-card" aria-label="交互式三维模型">
+        <model-viewer
+          id="case-model"
+          src="../models/crossed_hollow_cylinders.glb"
+          alt="一根水平空心圆筒与一根竖直空心圆筒正交相贯的三维模型"
+          camera-controls
+          touch-action="pan-y"
+          interaction-prompt="none"
+          camera-target="0m 0m 0m"
+          camera-orbit="45deg 65deg 105%"
+          field-of-view="30deg"
+          min-field-of-view="18deg"
+          max-field-of-view="55deg"
+          shadow-intensity="0.9"
+          shadow-softness="0.8"
+          exposure="1.05"
+          environment-image="neutral"
+        >
+          <div class="loading" slot="progress-bar">正在加载 3D 模型…</div>
+        </model-viewer>
+
+        <div class="view-controls" role="group" aria-label="标准视图切换">
+          <button type="button" data-view="front" data-orbit="0deg 90deg 108%">正视图</button>
+          <button type="button" data-view="top" data-orbit="0deg 0.01deg 108%">俯视图</button>
+          <button type="button" data-view="right" data-orbit="90deg 90deg 108%">侧视图</button>
+          <button type="button" class="active" data-view="iso" data-orbit="45deg 65deg 105%">轴测图</button>
+          <button type="button" class="secondary" id="reset-view">重置视角</button>
+        </div>
+
+        <div class="interaction-hint" aria-hidden="true">
+          <span>拖动旋转</span>
+          <span>滚轮缩放</span>
+          <span>双指操作</span>
+        </div>
+      </section>
+    </main>
+
+    <script src="./viewer.js"></script>
+  </body>
+</html>

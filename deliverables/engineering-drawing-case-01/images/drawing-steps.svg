@@ -1,0 +1,105 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1160" viewBox="0 0 1600 1160">
+  <rect width="1600" height="1160" fill="#f5f7fa"/>
+  <style>
+    text { font-family:"Microsoft YaHei","Noto Sans CJK SC",sans-serif; fill:#182230; }
+    .panel { fill:#fff; stroke:#d0d5dd; stroke-width:2; }
+    .solid { fill:none; stroke:#101828; stroke-width:5; stroke-linecap:round; stroke-linejoin:round; }
+    .hidden { fill:none; stroke:#101828; stroke-width:3; stroke-dasharray:14 10; }
+    .center { fill:none; stroke:#98a2b3; stroke-width:2; stroke-dasharray:22 8 4 8; }
+    .project { fill:none; stroke:#1570ef; stroke-width:3; }
+    .transfer { fill:none; stroke:#d92d20; stroke-width:4; }
+    .point { fill:#d92d20; }
+    .step { font-size:25px; font-weight:700; }
+    .note { font-size:18px; fill:#475467; }
+    .small { font-size:17px; }
+  </style>
+  <text x="50" y="58" font-size="34" font-weight="700">补画主视图：投影求点与 45° 辅助线</text>
+  <text x="50" y="90" font-size="18" fill="#667085">按使用者确认的标准答案重制；蓝色为投影线，红色为本步新增辅助线/点</text>
+
+  <!-- STEP 1 -->
+  <rect class="panel" x="40" y="120" width="740" height="465" rx="18"/>
+  <text class="step" x="70" y="163">1  建立 45° 转向线</text>
+  <text class="note" x="70" y="193">俯视图上边向右延长；侧视图外圆最左点向下作垂线；交点处向右下画 45° 细实线。</text>
+  <g transform="translate(85,225)">
+    <!-- front base -->
+    <path class="solid" d="M0 0 H115 M205 0 H320 V155 H205 M115 155 H0 V0"/>
+    <path class="hidden" d="M0 45 H115 M205 45 H320 M0 110 H115 M205 110 H320"/>
+    <path class="center" d="M160 -18 V176 M-20 78 H340"/>
+    <!-- side -->
+    <circle class="solid" cx="515" cy="78" r="78"/><circle class="solid" cx="515" cy="78" r="50"/>
+    <path class="center" d="M415 78 H615 M515 -18 V176"/>
+    <!-- top -->
+    <rect class="solid" x="0" y="215" width="320" height="155"/>
+    <circle class="solid" cx="160" cy="292" r="48"/><circle class="solid" cx="160" cy="292" r="28"/>
+    <path class="center" d="M160 195 V390 M-20 292 H340"/>
+    <!-- construction -->
+    <path class="project" d="M320 215 H640"/>
+    <path class="project" d="M437 78 V215"/>
+    <circle class="point" cx="437" cy="215" r="7"/>
+    <path class="transfer" d="M437 215 L665 443"/>
+    <text x="454" y="205" class="small" fill="#d92d20">起点</text>
+    <text x="565" y="342" font-size="22" fill="#d92d20">45°</text>
+    <text x="115" y="405" class="small">俯视图</text><text x="465" y="190" class="small">侧视图</text>
+  </g>
+
+  <!-- STEP 2 -->
+  <rect class="panel" x="820" y="120" width="740" height="465" rx="18"/>
+  <text class="step" x="850" y="163">2  先定四条曲线的中点</text>
+  <text class="note" x="850" y="193">侧视图中虚直线与内、外圆的四个交点，水平投影到主视图竖直中心线上。</text>
+  <g transform="translate(865,240)">
+    <path class="solid" d="M0 0 H105 M195 0 H300 V270 H195 M105 270 H0 V0"/>
+    <path class="hidden" d="M0 70 H105 M195 70 H300 M0 200 H105 M195 200 H300"/>
+    <path class="center" d="M150 -22 V292 M-20 135 H320"/>
+    <circle class="solid" cx="500" cy="135" r="128"/><circle class="solid" cx="500" cy="135" r="82"/>
+    <path class="hidden" d="M430 30 V83 M430 187 V240 M570 30 V83 M570 187 V240"/>
+    <path class="center" d="M350 135 H650 M500 -18 V288"/>
+    <!-- four point levels -->
+    <g class="project">
+      <path d="M150 28 H430"/><path d="M150 92 H430"/><path d="M150 178 H430"/><path d="M150 242 H430"/>
+    </g>
+    <g class="point"><circle cx="150" cy="28" r="7"/><circle cx="150" cy="92" r="7"/><circle cx="150" cy="178" r="7"/><circle cx="150" cy="242" r="7"/><circle cx="430" cy="28" r="7"/><circle cx="430" cy="92" r="7"/><circle cx="430" cy="178" r="7"/><circle cx="430" cy="242" r="7"/></g>
+    <g font-size="18" fill="#d92d20"><text x="126" y="22">1</text><text x="126" y="86">2</text><text x="126" y="172">3</text><text x="126" y="236">4</text></g>
+  </g>
+
+  <!-- STEP 3 -->
+  <rect class="panel" x="40" y="620" width="740" height="485" rx="18"/>
+  <text class="step" x="70" y="663">3  用 45° 线求其余辅助点</text>
+  <text class="note" x="70" y="693">以最上方曲线为例：俯视图取 A，经 45° 转向到侧视图得 A″，再水平投影到主视图，与 A 的竖投影交于 A′。</text>
+  <g transform="translate(85,735)">
+    <!-- front -->
+    <path class="solid" d="M0 0 H105 M195 0 H300 V170 H195 M105 170 H0 V0"/>
+    <path class="hidden" d="M0 52 H105 M195 52 H300 M0 122 H105 M195 122 H300"/>
+    <path class="center" d="M150 -20 V190 M-18 85 H318"/>
+    <!-- side -->
+    <circle class="solid" cx="510" cy="85" r="85"/><circle class="solid" cx="510" cy="85" r="54"/>
+    <path class="center" d="M405 85 H615 M510 -20 V190"/>
+    <!-- top -->
+    <rect class="solid" x="0" y="230" width="300" height="150"/>
+    <circle class="solid" cx="150" cy="305" r="48"/><circle class="solid" cx="150" cy="305" r="28"/>
+    <path class="center" d="M150 210 V400 M-18 305 H318"/>
+    <path class="transfer" d="M300 230 H650 M425 85 V230 M425 230 L650 455"/>
+    <!-- arbitrary point transfer -->
+    <circle class="point" cx="186" cy="267" r="7"/><text x="198" y="267" class="small" fill="#d92d20">A</text>
+    <path class="project" d="M186 267 H462 V15 H186 V267"/>
+    <circle class="point" cx="462" cy="15" r="7"/><circle class="point" cx="186" cy="15" r="7"/>
+    <text x="474" y="22" class="small" fill="#d92d20">A″</text><text x="198" y="12" class="small" fill="#d92d20">A′</text>
+    <path d="M105 0 Q150 62 195 0" fill="none" stroke="#d92d20" stroke-width="4"/>
+    <text x="340" y="330" class="small" fill="#475467">重复取点，并利用左右对称后光滑连接</text>
+  </g>
+
+  <!-- STEP 4 -->
+  <rect class="panel" x="820" y="620" width="740" height="485" rx="18"/>
+  <text class="step" x="850" y="663">4  连接并按可见性定线型</text>
+  <text class="note" x="850" y="693">最终只补四条相贯线，不保留辅助投影线，也不增加其他虚线。</text>
+  <g transform="translate(865,740)">
+    <path class="solid" d="M0 0 H105 M195 0 H300 V300 H195 M105 300 H0 V0"/>
+    <path class="solid" d="M105 0 Q150 58 195 0 M105 300 Q150 242 195 300"/>
+    <path class="hidden" d="M0 78 H105 M105 78 Q150 140 195 78 M195 78 H300"/>
+    <path class="hidden" d="M0 222 H105 M105 222 Q150 160 195 222 M195 222 H300"/>
+    <path class="center" d="M150 -20 V320 M-20 150 H320"/>
+    <g font-size="19" font-weight="700"><text x="345" y="28">① 向下弯 · 粗实线</text><text x="345" y="93">② 向下弯 · 细虚线</text><text x="345" y="232">③ 向上弯 · 细虚线</text><text x="345" y="300">④ 向上弯 · 粗实线</text></g>
+    <rect x="330" y="325" width="330" height="74" rx="12" fill="#fff4ed" stroke="#fdb022"/>
+    <text x="350" y="355" font-size="18" font-weight="700" fill="#b54708">验收红线</text>
+    <text x="350" y="383" font-size="16" fill="#7a2e0e">多余虚线、线型互换、弯向错误均不通过。</text>
+  </g>
+</svg>

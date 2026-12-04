@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="760" viewBox="0 0 1200 760">
+  <rect width="1200" height="760" fill="#ffffff"/>
+  <style>
+    text { font-family: "Microsoft YaHei", "Noto Sans CJK SC", sans-serif; fill:#182230; }
+    .solid { fill:none; stroke:#111827; stroke-width:7; stroke-linecap:round; stroke-linejoin:round; }
+    .hidden { fill:none; stroke:#111827; stroke-width:4; stroke-dasharray:18 13; stroke-linecap:butt; }
+    .center { fill:none; stroke:#6b7280; stroke-width:2.5; stroke-dasharray:28 10 5 10; }
+    .guide { fill:none; stroke:#d92d20; stroke-width:4; }
+  </style>
+  <text x="55" y="65" font-size="34" font-weight="700">主视图最终答案（按参考答案校正）</text>
+  <text x="55" y="104" font-size="19" fill="#667085">只补四条相贯线；原轮廓线与中心线保持不变</text>
+
+  <g transform="translate(65,135)">
+    <!-- 原有外轮廓与补画的两条可见相贯线 -->
+    <path class="solid" d="M35 20 H185 M315 20 H465 V420 H315 M185 420 H35 V20"/>
+    <path class="solid" d="M185 20 Q250 92 315 20"/>
+    <path class="solid" d="M185 420 Q250 348 315 420"/>
+
+    <!-- 仅有的两条不可见相贯线；不得再增加其他虚线 -->
+    <path class="hidden" d="M35 120 H185 M185 120 Q250 196 315 120 M315 120 H465"/>
+    <path class="hidden" d="M35 320 H185 M185 320 Q250 244 315 320 M315 320 H465"/>
+
+    <!-- 中心线（细点画线，不是虚线轮廓） -->
+    <path class="center" d="M-5 220 H505"/>
+    <path class="center" d="M250 -25 V465"/>
+
+    <!-- 编号仅作验收说明 -->
+    <g font-size="21" font-weight="700" fill="#d92d20">
+      <text x="490" y="42">①</text>
+      <text x="490" y="130">②</text>
+      <text x="490" y="330">③</text>
+      <text x="490" y="425">④</text>
+    </g>
+  </g>
+
+  <g transform="translate(700,150)">
+    <rect x="0" y="0" width="445" height="420" rx="18" fill="#f8fafc" stroke="#d0d5dd" stroke-width="2"/>
+    <text x="28" y="48" font-size="25" font-weight="700">四条相贯线验收表</text>
+    <line x1="25" y1="70" x2="420" y2="70" stroke="#d0d5dd"/>
+    <text x="28" y="110" font-size="21" font-weight="700">位置</text>
+    <text x="145" y="110" font-size="21" font-weight="700">弯曲方向</text>
+    <text x="295" y="110" font-size="21" font-weight="700">线型</text>
+    <g font-size="21">
+      <text x="28" y="158">第一条</text><text x="145" y="158">向下弯</text><text x="295" y="158">粗实线</text>
+      <text x="28" y="216">第二条</text><text x="145" y="216">向下弯</text><text x="295" y="216">细虚线</text>
+      <text x="28" y="274">第三条</text><text x="145" y="274">向上弯</text><text x="295" y="274">细虚线</text>
+      <text x="28" y="332">第四条</text><text x="145" y="332">向上弯</text><text x="295" y="332">粗实线</text>
+    </g>
+    <g stroke="#e4e7ec">
+      <line x1="25" y1="174" x2="420" y2="174"/><line x1="25" y1="232" x2="420" y2="232"/>
+      <line x1="25" y1="290" x2="420" y2="290"/><line x1="25" y1="348" x2="420" y2="348"/>
+    </g>
+    <text x="28" y="385" font-size="18" fill="#667085">四条曲线均关于竖直中心线左右对称。</text>
+  </g>
+
+  <rect x="700" y="600" width="445" height="92" rx="14" fill="#fff4ed" stroke="#fdb022" stroke-width="2"/>
+  <text x="724" y="636" font-size="20" font-weight="700" fill="#b54708">不通过条件</text>
+  <text x="724" y="670" font-size="18" fill="#7a2e0e">多画虚线、线型互换、弯曲方向错误或漏画任一条。</text>
+</svg>

@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="980" viewBox="0 0 1200 980">
+  <rect width="1200" height="980" fill="#ffffff"/>
+  <style>
+    text { font-family:"Microsoft YaHei","Noto Sans CJK SC",sans-serif; fill:#172033; }
+    .solid { fill:none; stroke:#101828; stroke-width:6; stroke-linecap:round; stroke-linejoin:round; }
+    .thin { fill:none; stroke:#101828; stroke-width:4; stroke-linecap:round; stroke-linejoin:round; }
+    .hidden { fill:none; stroke:#101828; stroke-width:3.5; stroke-dasharray:16 11; }
+    .center { fill:none; stroke:#7c8799; stroke-width:2.2; stroke-dasharray:26 9 5 9; }
+    .guide { fill:none; stroke:#98a2b3; stroke-width:2; }
+  </style>
+
+  <text x="48" y="54" font-size="32" font-weight="700">第五题答案：按原题位置补全三视图</text>
+  <text x="48" y="88" font-size="18" fill="#667085">构形：圆角底板 + 后部拱形立板 + 中央三角加强筋；粗实线、细虚线与中心线按投影可见性绘制。</text>
+
+  <!-- 主视图 -->
+  <g aria-label="主视图">
+    <path class="solid" d="M220 420 V250 A140 140 0 0 1 500 250 V420"/>
+    <circle class="solid" cx="360" cy="250" r="56"/>
+    <path class="center" d="M360 165 V335 M275 250 H445"/>
+    <path class="thin" d="M338 420 V355 H382 V420"/>
+    <path class="center" d="M360 340 V435"/>
+    <rect class="solid" x="120" y="420" width="480" height="65"/>
+    <path class="hidden" d="M182 420 V485 M238 420 V485 M482 420 V485 M538 420 V485"/>
+    <path class="center" d="M210 405 V500 M510 405 V500"/>
+    <text x="360" y="525" font-size="24" font-weight="700" text-anchor="middle">主视图</text>
+  </g>
+
+  <!-- 左视图：题目右侧待补位置 -->
+  <g aria-label="左视图">
+    <rect class="solid" x="740" y="420" width="360" height="65"/>
+    <path class="solid" d="M740 420 V110 H800 V420"/>
+    <path class="hidden" d="M740 198 H800 M740 314 H800"/>
+    <path class="center" d="M715 256 H825"/>
+    <path class="thin" d="M800 303 L965 420"/>
+    <path class="hidden" d="M974 420 V485 M1046 420 V485"/>
+    <path class="center" d="M1010 405 V500"/>
+    <text x="920" y="525" font-size="24" font-weight="700" text-anchor="middle">左视图（补全）</text>
+  </g>
+
+  <!-- 俯视图 -->
+  <g aria-label="俯视图">
+    <path class="solid" d="M120 600 H600 V760 Q600 830 530 830 H190 Q120 830 120 760 Z"/>
+    <path class="thin" d="M220 600 V655 H500 V600"/>
+    <path class="thin" d="M338 655 V785 H382 V655"/>
+    <circle class="solid" cx="210" cy="745" r="34"/>
+    <circle class="solid" cx="510" cy="745" r="34"/>
+    <path class="center" d="M210 690 V800 M155 745 H265"/>
+    <path class="center" d="M510 690 V800 M455 745 H565"/>
+    <path class="center" d="M360 580 V850"/>
+    <text x="360" y="878" font-size="24" font-weight="700" text-anchor="middle">俯视图</text>
+  </g>
+
+  <!-- 45°换向辅助线，保留题目式三视图关系 -->
+  <path class="guide" d="M650 600 L1030 980"/>
+  <text x="886" y="860" font-size="20" fill="#667085">45°</text>
+
+  <text x="48" y="930" font-size="18" fill="#667085">说明：题面没有尺寸，图中距离按原题比例表达；三视图的结构对应关系和线型为本次验收重点。</text>
+</svg>

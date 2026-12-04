@@ -1,0 +1,31 @@
+{
+  "case_id": "engineering-drawing-case-03",
+  "status": "user_confirmed_correct",
+  "input": "inputs/engineering-drawing-case-03/source.jpg",
+  "projection_rule": "first-angle",
+  "confirmed_layout": {
+    "front": "upper-left",
+    "top": "lower-left",
+    "side": "upper-right"
+  },
+  "structure": "vertical regular pentagonal prism",
+  "points": {
+    "A": {"face": "rear-right", "front": "hidden", "side": "hidden"},
+    "B": {"face": "front-left", "front": "visible", "side": "visible"},
+    "C": {"face": "front-right", "front": "visible", "side": "hidden"}
+  },
+  "states": [
+    {"stage": "source_reading", "result": "pass", "evidence": "lower-left plan is a pentagon"},
+    {"stage": "view_layout", "result": "pass", "evidence": "front upper-left, top lower-left, side upper-right"},
+    {"stage": "front_view_completion", "result": "pass", "evidence": "three internal vertical edges"},
+    {"stage": "side_view_completion", "result": "pass", "evidence": "one internal vertical edge"},
+    {"stage": "point_visibility", "result": "pass"},
+    {"stage": "mesh_validation", "result": "pass", "evidence": "watertight pentagonal prism"},
+    {"stage": "interactive_point_decision", "result": "required", "evidence": "three linked projections and 45-degree depth transfer"},
+    {"stage": "export", "result": "pass", "formats": ["SVG", "PNG", "GLB", "STL", "HTML"]}
+  ],
+  "limitations": [
+    "The source supplies no dimensions; model values are proportional demonstration values.",
+    "Point positions are reconstructed proportionally from the photographed exercise."
+  ]
+}

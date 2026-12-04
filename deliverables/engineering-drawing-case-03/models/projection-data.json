@@ -1,0 +1,35 @@
+{
+  "bounds_mm": [
+    [
+      -47.553,
+      -50.0,
+      0.0
+    ],
+    [
+      47.553,
+      40.451,
+      100.0
+    ]
+  ],
+  "watertight": true,
+  "volume_mm3": 594410.323,
+  "points_mm": {
+    "A": [
+      19.021,
+      -36.18,
+      72.8
+    ],
+    "B": [
+      -35.189,
+      22.601,
+      45.9
+    ],
+    "C": [
+      40.895,
+      5.039,
+      28.0
+    ]
+  },
+  "glb": "D:\\Marcus\\projects\\llm-course-final\\deliverables\\engineering-drawing-case-03\\models\\pentagonal-prism-points.glb",
+  "stl": "D:\\Marcus\\projects\\llm-course-final\\deliverables\\engineering-drawing-case-03\\models\\pentagonal-prism.stl"
+}

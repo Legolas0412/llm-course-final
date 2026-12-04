@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="正五棱柱三点投影完整答案、可拖动3D与联动投影实验" />
+    <title>工程制图案例 03 - 三点投影</title>
+    <link rel="stylesheet" href="styles.css" />
+    <script type="module" src="vendor/model-viewer.min.js"></script>
+  </head>
+  <body>
+    <main>
+      <header class="hero">
+        <div class="eyebrow">工程制图案例 03</div>
+        <h1>正五棱柱表面点的三面投影</h1>
+        <p>按验收顺序：先看完整答案，再用 3D 核对，最后拖动三点观察投影联动。</p>
+      </header>
+
+      <section class="card" aria-labelledby="answer-title">
+        <div class="section-head">
+          <span class="step">1</span>
+          <div>
+            <h2 id="answer-title">答案：完整三视图</h2>
+            <p>补全棱线及 A、B、C 的另外两个投影，并保留作图线。</p>
+          </div>
+        </div>
+        <img class="answer-image" src="../images/three-view-answer.svg" alt="正五棱柱三视图及 A、B、C 三点完整投影答案；左上主视、左下俯视、右上侧视" />
+      </section>
+
+      <section class="card" aria-labelledby="model-title">
+        <div class="section-head">
+          <span class="step">2</span>
+          <div>
+            <h2 id="model-title">可拖动 3D 模型</h2>
+            <p>红色 A、绿色 B、橙色 C 均位于五棱柱侧表面；拖动旋转，滚轮缩放。</p>
+          </div>
+        </div>
+        <div class="model-shell">
+          <div id="view-label" class="view-label">轴测图</div>
+          <model-viewer
+            id="case-model"
+            src="../models/pentagonal-prism-points.glb"
+            alt="带 A、B、C 三个表面点的直立正五棱柱"
+            camera-controls
+            shadow-intensity="0.75"
+            shadow-softness="0.8"
+            exposure="1.05"
+            camera-orbit="-35deg 68deg 120%"
+            min-camera-orbit="auto auto 75%"
+            max-camera-orbit="auto auto 220%"
+            interaction-prompt="none"
+          >
+            <div class="poster" slot="poster">正在加载 3D 模型…</div>
+          </model-viewer>
+          <div class="view-buttons" aria-label="标准视图切换">
+            <button data-view="front" data-orbit="0deg 90deg 112%">主视图</button>
+            <button data-view="top" data-orbit="180deg 0.01deg 112%">俯视图</button>
+            <button data-view="left" data-orbit="-90deg 90deg 112%">侧视图</button>
+            <button class="active" data-view="iso" data-orbit="-35deg 68deg 120%">轴测图</button>
+            <button id="reset-view" type="button">重置</button>
+          </div>
+          <div class="legend" aria-label="点颜色图例">
+            <span><i class="dot dot-a"></i>A 后右棱面</span>
+            <span><i class="dot dot-b"></i>B 前左棱面</span>
+            <span><i class="dot dot-c"></i>C 前右棱面</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="card" aria-labelledby="lab-title">
+        <div class="section-head">
+          <span class="step">3</span>
+          <div>
+            <h2 id="lab-title">拖拽三点：观察投影联动</h2>
+            <p>直接拖动主视图中的 A′、B′、C′。点被约束在各自棱面内，俯视投影、45°换向点和侧视投影同步移动。</p>
+          </div>
+        </div>
+        <div class="lab-toolbar">
+          <button id="reset-points" type="button">恢复题目位置</button>
+          <span id="point-status">可拖动红、绿、橙三个点</span>
+        </div>
+        <div class="projection-lab">
+          <svg id="projection-svg" viewBox="0 0 780 690" role="img" aria-label="可拖动的正五棱柱三点投影演示；左上主视、左下俯视、右上侧视">
+            <g class="object-lines">
+              <rect x="20" y="30" width="240" height="300" />
+              <line x1="65.84" y1="30" x2="65.84" y2="330" />
+              <line x1="140" y1="30" x2="140" y2="330" />
+              <line x1="214.16" y1="30" x2="214.16" y2="330" />
+              <text x="140" y="355">主视图</text>
+
+              <rect x="430" y="30" width="228.32" height="300" />
+              <line x1="517.21" y1="30" x2="517.21" y2="330" />
+              <text x="544.16" y="355">侧视图</text>
+
+              <path d="M140 393.82 L260 481.00 L214.16 621.27 L65.84 621.27 L20 481.00 Z" />
+              <text x="140" y="655">俯视图</text>
+              <line class="turn-line" x1="406.18" y1="370" x2="726.18" y2="690" />
+              <text class="turn-label" x="695" y="666">45°</text>
+            </g>
+            <g id="projectors"></g>
+            <g id="point-layer"></g>
+          </svg>
+        </div>
+        <p class="lab-note">本题需要交互取点：它能直接说明“同一高度、同一宽度、经 45° 转移深度”三个投影约束。</p>
+      </section>
+    </main>
+    <script src="viewer.js"></script>
+  </body>
+</html>

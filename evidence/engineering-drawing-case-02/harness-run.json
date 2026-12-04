@@ -1,0 +1,28 @@
+{
+  "case_id": "engineering-drawing-case-02",
+  "status": "corrected_against_user_reference",
+  "input": "inputs/engineering-drawing-case-02/source.jpg",
+  "projection_rule": "first-angle",
+  "assumptions": [
+    "Dimensions are proportional demonstration values because the source image has no dimensions.",
+    "The user-supplied reference confirms a rear arch plate, a triangular central gusset, and two vertical mounting holes."
+  ],
+  "states": [
+    {"stage": "ingest", "result": "pass"},
+    {"stage": "structure_decomposition", "result": "pass", "evidence": "rounded base + two vertical mounting holes + rear arch plate with transverse bore + triangular central gusset"},
+    {"stage": "mesh_boolean", "result": "pass"},
+    {"stage": "bounding_box_validation", "result": "pass", "evidence": "120 x 80 x 95 mm"},
+    {"stage": "watertight_validation", "result": "pass", "evidence": "662 vertices, 1332 faces, positive volume"},
+    {"stage": "front_projection_consistency", "result": "pass"},
+    {"stage": "top_projection_consistency", "result": "pass"},
+    {"stage": "three_view_layout_review", "result": "pass", "evidence": "front, top, and completed left view are displayed together in the source-question arrangement"},
+    {"stage": "left_view_line_type_review", "result": "pass", "evidence": "upright plate rectangle; visible triangular-gusset diagonal; two horizontal hidden bore lines; one overlapping pair of vertical base-hole hidden lines"},
+    {"stage": "interactive_point_decision", "result": "not_needed", "evidence": "no intersection curve or continuous point construction"},
+    {"stage": "export", "result": "pass", "formats": ["GLB", "STL", "PNG", "SVG"]}
+  ],
+  "limitations": [
+    "No dimensions were supplied.",
+    "Dimensions in the reconstructed model are proportional assumptions; structural topology follows the supplied accepted reference.",
+    "The delivered 3D model is a validated watertight mesh in GLB and STL formats."
+  ]
+}

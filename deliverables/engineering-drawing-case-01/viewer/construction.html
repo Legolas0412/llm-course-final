@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="通过可交互取点演示理解 45 度转向线如何求圆柱相贯线上的辅助点" />
+    <title>工程制图案例 01 - 45°辅助线交互演示</title>
+    <link rel="stylesheet" href="./styles.css" />
+    <link rel="stylesheet" href="./construction.css" />
+  </head>
+  <body>
+    <main class="app-shell construction-shell">
+      <header class="app-header construction-header">
+        <div>
+          <p class="eyebrow">工程制图案例 01 · 二维作图</p>
+          <h1>45°辅助线与重复取点</h1>
+          <p class="description">直接拖动俯视图中的红色 A 点，或使用下方滑块，实时观察相应投影点和辅助线如何变化。</p>
+        </div>
+        <a class="mode-link" href="./index.html">返回 3D 模型</a>
+      </header>
+
+      <section class="construction-card" aria-labelledby="construction-title">
+        <div class="construction-toolbar">
+          <div class="curve-picker" role="group" aria-label="选择要观察的相贯线">
+            <span id="construction-title" class="control-label">当前相贯线</span>
+            <button type="button" class="curve-button active" data-curve="outer-top" aria-pressed="true">① 上部粗实线</button>
+            <button type="button" class="curve-button" data-curve="inner-top" aria-pressed="false">② 上部细虚线</button>
+            <button type="button" class="curve-button" data-curve="inner-bottom" aria-pressed="false">③ 下部细虚线</button>
+            <button type="button" class="curve-button" data-curve="outer-bottom" aria-pressed="false">④ 下部粗实线</button>
+          </div>
+
+          <div class="point-control">
+            <div class="control-heading">
+              <label for="point-position">取点角度</label>
+              <output id="point-value" for="point-position">45°</output>
+            </div>
+            <input id="point-position" type="range" min="10" max="85" value="45" step="1" aria-describedby="point-status" />
+          </div>
+
+          <div class="action-row">
+            <button type="button" id="record-point">保留当前点</button>
+            <button type="button" class="secondary-action" id="clear-points">清空轨迹</button>
+          </div>
+          <p id="point-status" class="live-status" aria-live="polite">拖动红色 A 点或滑块；A″、A′及投影线会实时跟随。已保留 0 组对称点。</p>
+        </div>
+
+        <div class="diagram-wrap">
+          <svg id="construction-diagram" viewBox="0 0 1120 720" role="img" aria-labelledby="diagram-title diagram-desc">
+            <title id="diagram-title">45 度辅助线重复取点交互演示</title>
+            <desc id="diagram-desc">俯视图取点 A，经 45 度线把深度转移到侧视图得到 A 双撇，再投影到主视图得到 A 撇。可直接拖动 A 或拖动角度滑块。</desc>
+
+            <defs>
+              <filter id="point-shadow" x="-60%" y="-60%" width="220%" height="220%">
+                <feDropShadow dx="0" dy="2" stdDeviation="3" flood-opacity="0.2" />
+              </filter>
+            </defs>
+
+            <!-- 视图标题 -->
+            <g class="view-labels">
+              <text x="285" y="64">主视图</text>
+              <text x="760" y="64">侧视图</text>
+              <text x="285" y="456">俯视图</text>
+              <text x="884" y="456">45°转向</text>
+            </g>
+
+            <!-- 主视图原有线 -->
+            <g class="base-linework">
+              <path d="M100 105 H205 M365 105 H470 V395 H365 M205 395 H100 V105" />
+              <path class="hidden-line" d="M100 182 H205 M365 182 H470 M100 318 H205 M365 318 H470" />
+              <path class="center-line" d="M285 78 V420 M72 250 H500" />
+            </g>
+
+            <!-- 已保留的主视图辅助点和连接线 -->
+            <g id="saved-curve" class="saved-curve"></g>
+            <g id="saved-points" class="saved-points"></g>
+
+            <!-- 侧视图 -->
+            <g class="base-linework">
+              <circle cx="760" cy="250" r="125" />
+              <circle cx="760" cy="250" r="80" />
+              <path class="hidden-line" d="M676 155 V199 M676 301 V345 M844 155 V199 M844 301 V345" />
+              <path class="center-line" d="M610 250 H910 M760 98 V402" />
+            </g>
+
+            <!-- 俯视图 -->
+            <g class="base-linework">
+              <rect x="100" y="500" width="370" height="185" />
+              <circle cx="285" cy="592" r="85" />
+              <circle cx="285" cy="592" r="50" />
+              <path class="center-line" d="M285 474 V708 M72 592 H500" />
+            </g>
+
+            <!-- 固定 45 度线 -->
+            <g class="transfer-base">
+              <path d="M470 500 H1010" />
+              <path d="M650 500 L850 700" />
+              <text x="825" y="673">45°</text>
+            </g>
+
+            <!-- 随滑块移动的投影路径 -->
+            <g id="projection-path" class="projection-path">
+              <line id="a-to-turn" />
+              <line id="turn-to-side" />
+              <line id="side-to-front" />
+              <line id="a-to-front" />
+            </g>
+
+            <!-- 当前点 -->
+            <g class="current-points" filter="url(#point-shadow)">
+              <circle id="point-a-hit" class="drag-hit" r="27" />
+              <circle id="point-a" class="draggable-point" r="10" />
+              <circle id="point-turn" r="8" />
+              <circle id="point-side" r="9" />
+              <circle id="point-front" r="9" />
+              <circle id="point-front-mirror" r="7" />
+            </g>
+            <g class="point-labels">
+              <text id="label-a">A</text>
+              <text id="label-turn">转向点</text>
+              <text id="label-side">A″</text>
+              <text id="label-front">A′</text>
+              <text id="label-front-mirror">对称点</text>
+            </g>
+
+            <g class="legend" aria-hidden="true">
+              <line x1="620" y1="632" x2="664" y2="632" class="projection-sample" />
+              <text x="674" y="638">当前投影路径</text>
+              <circle cx="620" cy="668" r="6" class="saved-sample" />
+              <text x="674" y="674">已保留辅助点</text>
+            </g>
+          </svg>
+        </div>
+      </section>
+    </main>
+    <script src="./construction.js"></script>
+  </body>
+</html>

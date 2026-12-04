@@ -1,0 +1,14 @@
+/tmp/
+__pycache__/
+*.pyc
+
+# Local document build and render workspace
+/working/
+~$*.docx
+
+# Received paper package is preserved locally but is too large and contains
+# redundant build products. The reviewed revision is tracked in deliverables/.
+/inputs/paper-revision-20261204/
+
+# Superseded case-01 CAD export; the accepted 2D answer is the PNG/SVG pair.
+/deliverables/engineering-drawing-case-01/drawings/case-01-drawing.pdf

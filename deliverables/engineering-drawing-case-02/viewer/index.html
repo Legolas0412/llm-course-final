@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="工程制图案例 02 的完整三视图答案与可交互三维重建" />
+    <title>工程制图案例 02 - 完整三视图与 3D 模型</title>
+    <link rel="stylesheet" href="./styles.css" />
+    <script type="module" src="./vendor/model-viewer.min.js"></script>
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="app-header">
+        <p class="eyebrow">工程制图案例 02</p>
+        <h1>补画左视图 · 结果检验</h1>
+        <p>先给答案，再用可拖动的三维模型核对。题目没有尺寸，因此模型只保持投影拓扑与图面比例。</p>
+      </header>
+
+      <section class="answer-card" aria-labelledby="answer-title">
+        <div class="section-heading">
+          <span>1</span>
+          <div>
+            <h2 id="answer-title">答案：完整三视图</h2>
+            <p>按题目原有排布同时展示主视图、俯视图和补全后的左视图，便于逐线核对。</p>
+          </div>
+        </div>
+        <img src="../images/three-view-answer.svg" alt="完整三视图答案：主视图、俯视图和补全后的左视图" />
+      </section>
+
+      <section class="model-card" aria-labelledby="model-title">
+        <div class="section-heading model-heading">
+          <span>2</span>
+          <div>
+            <h2 id="model-title">3D 模型</h2>
+            <p>拖动旋转、滚轮缩放；按钮可直接对齐主视图、俯视图、左视图和轴测图。</p>
+          </div>
+          <div class="status" aria-live="polite"><i aria-hidden="true"></i><strong id="view-status">轴测图</strong></div>
+        </div>
+
+        <div class="viewer-stage">
+          <model-viewer
+            id="case-model"
+            src="../models/mounting-bracket.glb"
+            alt="带两个安装孔的圆角底板、后部拱形立板、横向通孔与中央三角加强筋组成的支架"
+            camera-controls
+            touch-action="pan-y"
+            interaction-prompt="none"
+            camera-orbit="-35deg 68deg 120%"
+            field-of-view="30deg"
+            min-field-of-view="18deg"
+            max-field-of-view="55deg"
+            shadow-intensity="0.9"
+            shadow-softness="0.8"
+            exposure="1.05"
+            environment-image="neutral"
+          >
+            <div class="loading" slot="progress-bar">正在加载 3D 模型…</div>
+          </model-viewer>
+
+          <div class="view-controls" role="group" aria-label="标准视图切换">
+            <button type="button" data-view="front" data-orbit="0deg 90deg 112%">主视图</button>
+            <button type="button" data-view="top" data-orbit="0deg 0.01deg 112%">俯视图</button>
+            <button type="button" data-view="left" data-orbit="-90deg 90deg 112%">左视图</button>
+            <button type="button" class="active" data-view="iso" data-orbit="-35deg 68deg 120%">轴测图</button>
+            <button type="button" class="secondary" id="reset-view">重置</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="decision-note" aria-label="交互取点判断">
+        <strong>3　交互取点：本题不需要。</strong>
+        <span>左视图只涉及直线轮廓、三角加强筋斜边、圆孔隐藏线和重合投影，不存在需要连续求点的相贯曲线。</span>
+      </section>
+    </main>
+    <script src="./viewer.js"></script>
+  </body>
+</html>

@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1100" viewBox="0 0 1200 1100">
+  <rect width="1200" height="1100" fill="#ffffff"/>
+  <style>
+    text { font-family:"Microsoft YaHei","Noto Sans CJK SC",sans-serif; fill:#172033; }
+    .solid { fill:none; stroke:#101828; stroke-width:6; stroke-linecap:round; stroke-linejoin:round; }
+    .construct { fill:none !important; stroke-width:2.2; opacity:.52; }
+    .a { stroke:#d63e32; fill:#d63e32; }
+    .b { stroke:#198754; fill:#198754; }
+    .c { stroke:#f29920; fill:#f29920; }
+    .turn { fill:none; stroke:#98a2b3; stroke-width:2.2; }
+  </style>
+
+  <text x="42" y="50" font-size="31" font-weight="700">三视图补全与 A、B、C 三点投影答案</text>
+  <text x="42" y="84" font-size="18" fill="#667085">直立正五棱柱；固定排布为左上主视图、左下俯视图、右上侧视图。括号表示投影不可见。</text>
+
+  <!-- 主视图 -->
+  <g aria-label="主视图">
+    <rect class="solid" x="100" y="130" width="360" height="450"/>
+    <path class="solid" d="M169 130 V580 M280 130 V580 M391 130 V580"/>
+    <text x="280" y="616" font-size="23" font-weight="700" text-anchor="middle">主视图</text>
+
+    <circle class="a" cx="352" cy="252" r="7"/>
+    <circle class="b" cx="147" cy="373" r="7"/>
+    <circle class="c" cx="435" cy="454" r="7"/>
+    <text x="365" y="240" font-size="22" font-weight="700" fill="#d63e32">(a′)</text>
+    <text x="111" y="360" font-size="22" font-weight="700" fill="#198754">b′</text>
+    <text x="444" y="443" font-size="22" font-weight="700" fill="#f29920">c′</text>
+  </g>
+
+  <!-- 侧视图 -->
+  <g aria-label="侧视图">
+    <rect class="solid" x="700" y="130" width="342" height="450"/>
+    <path class="solid" d="M831 130 V580"/>
+    <text x="871" y="616" font-size="23" font-weight="700" text-anchor="middle">侧视图</text>
+
+    <circle class="a" cx="752" cy="252" r="7"/>
+    <circle class="b" cx="975" cy="373" r="7"/>
+    <circle class="c" cx="908" cy="454" r="7"/>
+    <text x="713" y="240" font-size="22" font-weight="700" fill="#d63e32">(a″)</text>
+    <text x="986" y="360" font-size="22" font-weight="700" fill="#198754">b″</text>
+    <text x="919" y="443" font-size="22" font-weight="700" fill="#f29920">(c″)</text>
+  </g>
+
+  <!-- 俯视图 -->
+  <g aria-label="俯视图">
+    <path class="solid" d="M280 651 L460 782 L391 993 L169 993 L100 782 Z"/>
+    <text x="280" y="1035" font-size="23" font-weight="700" text-anchor="middle">俯视图</text>
+
+    <circle class="a" cx="352" cy="703" r="7"/>
+    <circle class="b" cx="147" cy="926" r="7"/>
+    <circle class="c" cx="435" cy="859" r="7"/>
+    <text x="364" y="693" font-size="22" font-weight="700" fill="#d63e32">a</text>
+    <text x="118" y="949" font-size="22" font-weight="700" fill="#198754">b</text>
+    <text x="447" y="882" font-size="22" font-weight="700" fill="#f29920">c</text>
+  </g>
+
+  <!-- 主视图到俯视图：同一 x 坐标 -->
+  <path class="construct a" d="M352 252 V703"/>
+  <path class="construct b" d="M147 373 V926"/>
+  <path class="construct c" d="M435 454 V859"/>
+
+  <!-- 主视图到侧视图：同一高度 -->
+  <path class="construct a" d="M352 252 H752"/>
+  <path class="construct b" d="M147 373 H975"/>
+  <path class="construct c" d="M435 454 H908"/>
+
+  <!-- 俯视图经 45° 换向到侧视图 -->
+  <path class="turn" d="M649 600 L1149 1100"/>
+  <text x="1090" y="1042" font-size="20" fill="#667085">45°</text>
+  <path class="construct a" d="M352 703 H752 V252"/>
+  <path class="construct b" d="M147 926 H975 V373"/>
+  <path class="construct c" d="M435 859 H908 V454"/>
+
+  <g transform="translate(520,690)">
+    <rect x="0" y="0" width="560" height="210" rx="18" fill="#f8fafc" stroke="#d0d5dd" stroke-width="2"/>
+    <text x="24" y="40" font-size="23" font-weight="700">投影判定</text>
+    <text x="24" y="78" font-size="18" fill="#475467">A：后右棱面，主视与侧视均不可见。</text>
+    <text x="24" y="112" font-size="18" fill="#475467">B：前左棱面，主视和侧视均可见。</text>
+    <text x="24" y="146" font-size="18" fill="#475467">C：前右棱面，主视可见，侧视不可见。</text>
+    <text x="24" y="184" font-size="18" fill="#475467">作图顺序：主视高度 → 俯视对应棱面 → 45°换向 → 侧视。</text>
+  </g>
+</svg>
