@@ -20,6 +20,14 @@ Complete the large-language-model course final paper and its presentation.
 - Case 02 tests that contract on a two-view construction exercise. The user-confirmed topology is a rounded base with two vertical mounting holes, a rear arch plate with a transverse bore, and a central triangular gusset. Its answer must display the front, top, and completed left views together in the source-question arrangement; the left view must include the gusset's visible diagonal. A draggable 3D model is required, while point-drag interaction is not needed.
 - Case 03 is user-confirmed correct: a vertical regular pentagonal prism with A/B/C surface points. Its layout is immutable—front view upper-left, top view lower-left, side view upper-right. The completed front view has three internal vertical edges, the side view has one, and the plan is a point-up pentagon. This case requires user-dragged linked point projection after the answer and 3D model.
 
+## Paper status
+
+- The paper brief confirmed by the user on 2026-12-06 is `evidence/论文重构要求.md`; it replaces the official course brief for now (rubric, length and deadline are deliberately set aside).
+- Current paper: `deliverables/小论文-大语言模型Harness-程启航-工程制图实验重构版.docx` (15 pages, 13 figures, 6 tables), with change notes in `deliverables/论文修改说明-工程制图实验重构版.md`. It satisfies every item of the brief; the compliance table is in the brief file.
+- Open check: page layout has only been verified via LibreOffice with substitute fonts, not in Word.
+
 ## Next action
 
-Ask for the course brief, grading rubric, deadline, paper format/length, and presentation duration/page limit. Then diagnose and revise the paper before building the PPT.
+1. Verify pagination of the restructured paper in Word on a machine with 宋体 / 微软雅黑.
+2. Align `evidence/工程制图案例与五分钟PPT构想.md` with the paper: drop the "with vs. without Harness controlled experiment" framing and use the paper's "before/after revision record, not a randomized experiment" wording; replace the live "input two views, generate the third" demo with the three existing viewers plus backup screenshots.
+3. Build the 5-minute presentation `.pptx` in `deliverables/` from the paper and case images.
