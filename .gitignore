@@ -12,3 +12,4 @@ __pycache__/
 
 # Superseded case-01 CAD export; the accepted 2D answer is the PNG/SVG pair.
 /deliverables/engineering-drawing-case-01/drawings/case-01-drawing.pdf
+.DS_Store
