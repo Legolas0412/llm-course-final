@@ -23,11 +23,12 @@ Complete the large-language-model course final paper and its presentation.
 ## Paper status
 
 - The paper brief confirmed by the user on 2026-12-06 is `evidence/论文重构要求.md`; it replaces the official course brief for now (rubric, length and deadline are deliberately set aside).
-- Current paper: `deliverables/小论文-大语言模型Harness-程启航-工程制图实验重构版.docx` (15 pages, 13 figures, 6 tables), with change notes in `deliverables/论文修改说明-工程制图实验重构版.md`. It satisfies every item of the brief; the compliance table is in the brief file.
-- Open check: page layout has only been verified via LibreOffice with substitute fonts, not in Word.
+- Paper: `deliverables/小论文-大语言模型Harness-程启航-工程制图实验重构版.docx` (15 pages, 13 figures, 6 tables), change notes in `deliverables/论文修改说明-工程制图实验重构版.md`. It satisfies every item of the brief. Re-rendered on 2026-12-06 with LibreOffice and substitute 宋体/黑体: 15 pages, no blank pages.
+- Presentation: `deliverables/汇报PPT-大语言模型Harness-程启航.pptx`, 8 slides, about 5 minutes, speaker notes on every slide, font 微软雅黑. Built by `experiments/presentation/build_pptx.py` from the paper's figures; plan and demo steps in `evidence/工程制图案例与五分钟PPT构想.md`. Layout checked slide by slide via a Heiti SC preview render.
 
 ## Next action
 
-1. Verify pagination of the restructured paper in Word on a machine with 宋体 / 微软雅黑.
-2. Align `evidence/工程制图案例与五分钟PPT构想.md` with the paper: drop the "with vs. without Harness controlled experiment" framing and use the paper's "before/after revision record, not a randomized experiment" wording; replace the live "input two views, generate the third" demo with the three existing viewers plus backup screenshots.
-3. Build the 5-minute presentation `.pptx` in `deliverables/` from the paper and case images.
+Only checks that need the user's Windows machine remain:
+
+1. Open the paper in Microsoft Word and confirm pagination with the real 宋体 / 微软雅黑 (this Mac has no Word and no such fonts).
+2. Open the PPT in PowerPoint and flip through once; rehearse the live demo with the three `start-*viewer.ps1` scripts.
